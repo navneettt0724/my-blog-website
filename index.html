@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navneet's Journal — Thoughts, essays &amp; reflections</title>
+  <meta name="description" content="Navneet Raj's digital notebook — unfiltered mind dumps, essays, reflections and random ideas on life, discipline, work and everything in between.">
+  <meta name="author" content="Navneet Raj">
+  <meta name="theme-color" content="#F4F1E8" id="themeColorMeta">
+
+  <!-- Social sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Navneet's Journal — Thoughts, essays &amp; reflections">
+  <meta property="og:description" content="A digital notebook for unfiltered thoughts, half-formed ideas and small reflections. Written by Navneet Raj.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Navneet's Journal">
+  <meta name="twitter:description" content="Unfiltered thoughts, essays and reflections by Navneet Raj.">
+
+  <!-- Favicon: an editorial "N." mark -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171A19'/%3E%3Ctext x='30' y='46' font-family='Georgia,serif' font-size='44' font-style='italic' fill='%23F4F1E8' text-anchor='middle'%3EN%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23D98262'/%3E%3C/svg%3E">
+
+  <!-- Typography: Instrument Serif (editorial display) + Plus Jakarta Sans (body) + DM Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Apply the saved theme before first paint so there is no flash of the wrong palette. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("journal-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#thoughts">Skip to thoughts</a>
+
+  <!-- ======================================================================
+       STICKY NAVBAR
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Navneet Raj's Journal — back to top">
+        <span class="brand-mark" aria-hidden="true">N<span>.</span></span>
+        <span class="brand-copy">
+          <span class="brand-name">Navneet Raj</span>
+          <span class="brand-sub">Journal</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#thoughts" data-nav="thoughts">Thoughts</a>
+        <a class="nav-link" href="#about" data-nav="about">About</a>
+        <a class="nav-portfolio" href="https://personal-portfolio-navneet-eab6.vercel.app/" target="_blank" rel="noopener noreferrer" data-portfolio-link>
+          <span>Portfolio</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch colour theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drop-down navigation -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="#thoughts"><span class="mobile-nav-num">01</span>Thoughts</a>
+        <a class="mobile-nav-link" href="#about"><span class="mobile-nav-num">02</span>About</a>
+        <a class="mobile-nav-link" href="https://personal-portfolio-navneet-eab6.vercel.app/" target="_blank" rel="noopener noreferrer" data-portfolio-link>
+          <span class="mobile-nav-num">03</span>Portfolio
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ====================================================================
+         HERO
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            A digital notebook by Navneet Raj
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line">A place for the</span>
+            <span class="hero-line">thoughts that don't</span>
+            <span class="hero-line">fit in a <em>caption.</em></span>
+          </h1>
+
+          <p class="hero-intro">
+            I'm Navneet — a content creator and digital marketer from Patna who thinks far too much and writes to make sense of it. This is my digital notebook: unfiltered mind dumps, half-formed ideas, and reflections I'm still figuring out.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#thoughts">
+              Read latest thoughts
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0-5.5-5.5M12 19l5.5-5.5"/></svg>
+              </span>
+            </a>
+            <a class="btn btn--text" href="https://personal-portfolio-navneet-eab6.vercel.app/" target="_blank" rel="noopener noreferrer" data-portfolio-link>
+              Visit my portfolio
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+
+          <dl class="hero-meta" aria-label="Journal at a glance">
+            <div class="hero-meta-item">
+              <dt>Notes so far</dt>
+              <dd id="heroPostCount">04</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Written from</dt>
+              <dd>Patna, India</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Published</dt>
+              <dd>Slowly &amp; honestly</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Editorial "cover" composition -->
+        <div class="hero-visual">
+          <aside class="hero-cover" role="img" aria-label="Journal cover: Some thoughts need a little more room than a feed can give them.">
+            <div class="cover-head">
+              <span>Field Notes</span>
+              <span>Vol. 01 / 2026</span>
+            </div>
+
+            <div class="cover-body">
+              <span class="cover-kicker">A note to self</span>
+              <p class="cover-quote">Some thoughts need a little more <em>room</em> than a feed can give them.</p>
+            </div>
+
+            <div class="cover-foot">
+              <ul class="cover-topics" aria-label="What you'll find here">
+                <li>Mind dumps</li>
+                <li>Reflections</li>
+                <li>Observations</li>
+              </ul>
+              <span class="cover-seal" aria-hidden="true">
+                <span>OPEN</span>
+                <strong>N</strong>
+                <span>NOTES</span>
+              </span>
+            </div>
+
+            <span class="cover-watermark" aria-hidden="true">N</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         THINKING FEED
+         ==================================================================== -->
+    <section class="thoughts section" id="thoughts" aria-labelledby="thoughts-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <div class="section-head-main">
+            <p class="eyebrow">
+              <span class="eyebrow-num">01</span>
+              <span class="eyebrow-line"></span>
+              The thinking feed
+            </p>
+            <h2 class="section-title" id="thoughts-title">Thoughts, out <em>loud.</em></h2>
+          </div>
+          <p class="section-desc">
+            No content calendar, no polish police. Just honest notes on life, work and everything in between — written when something sticks, read whenever you like.
+          </p>
+        </header>
+
+        <div class="feed-toolbar" data-reveal>
+          <div class="feed-controls">
+            <!-- Category pills are generated from CATEGORIES in posts.js -->
+            <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filter thoughts by category"></div>
+
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              <label class="sr-only" for="searchInput">Search thoughts</label>
+              <input class="search-input" id="searchInput" type="search" placeholder="Search thoughts, ideas, words…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="feed-status">
+            <p class="results-count" id="resultsCount" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Blog cards are rendered here by script.js -->
+        <div class="posts-grid" id="postsGrid"></div>
+
+        <noscript>
+          <p class="noscript-note">This journal uses JavaScript to load its notes. Please enable JavaScript to read the feed.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT
+         ==================================================================== -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-main" data-reveal>
+          <p class="eyebrow">
+            <span class="eyebrow-num">02</span>
+            <span class="eyebrow-line"></span>
+            About the writer
+          </p>
+          <h2 class="section-title" id="about-title">More human than a <em>résumé.</em></h2>
+
+          <div class="about-prose">
+            <p class="about-lead">Hi, I'm Navneet Raj — a mathematics graduate from Bihar, who found his way from solving equations to editing frames and stringing sentences together.</p>
+            <p>Professionally, I work in content creation and digital marketing: short-form videos, social media, SEO and the quiet spreadsheet work that holds it all together. This journal is the other side of that. No hooks here, no strategy. Just me trying to figure out what I think.</p>
+            <p>I believe in keeping the grind and the hustle, in paying attention to ordinary things, and in writing badly first so you can write honestly second. If any of that sounds like your kind of thing, you're in the right room.</p>
+          </div>
+
+          <blockquote class="about-quote">
+            <p>“Some thoughts don't need an audience. They just need a little room to exist.”</p>
+          </blockquote>
+        </div>
+
+        <aside class="about-side" aria-label="About Navneet at a glance" data-reveal>
+          <div class="about-card">
+            <div class="about-card-head">
+              <span class="mono-label">At a glance</span>
+              <span class="about-monogram" aria-hidden="true">N.</span>
+            </div>
+            <dl class="about-facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Patna, Bihar, India</dd>
+              </div>
+              <div>
+                <dt>Education</dt>
+                <dd>B.Sc. Mathematics, 2023–2026</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Digital Marketing &amp; Content Creation</dd>
+              </div>
+              <div>
+                <dt>Currently</dt>
+                <dd class="about-available"><span class="status-dot" aria-hidden="true"></span>Open to opportunities &amp; collaborations</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about-socials">
+            <div class="about-socials-head">
+              <span class="mono-label">Find me elsewhere</span>
+            </div>
+            <!-- Social links are rendered here from SOCIAL_LINKS in posts.js -->
+            <ul class="social-cards" id="aboutSocials"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PORTFOLIO SPOTLIGHT
+         ==================================================================== -->
+    <section class="spotlight" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="spotlight-glow" aria-hidden="true"></div>
+      <div class="container spotlight-grid">
+        <div class="spotlight-copy" data-reveal>
+          <p class="eyebrow eyebrow--light">
+            <span class="eyebrow-num">03</span>
+            <span class="eyebrow-line"></span>
+            Explore my work
+          </p>
+          <h2 class="spotlight-title" id="portfolio-title">
+            <span>Explore My Work /</span>
+            <em>Portfolio</em>
+          </h2>
+          <p class="spotlight-desc">
+            A closer look at how I turn ideas into content people actually want to watch — from short-form video and social strategy to search and storytelling.
+          </p>
+          <div class="spotlight-actions">
+            <a class="btn btn--primary btn--large" href="https://personal-portfolio-navneet-eab6.vercel.app/" target="_blank" rel="noopener noreferrer" data-portfolio-link>
+              Open my portfolio
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="spotlight-stage" data-reveal>
+          <div class="work-card">
+            <div class="work-card-top">
+              <span>Selected work / 2026</span>
+            </div>
+            <p class="work-card-title">Ideas, edited into <em>impact.</em></p>
+            <div class="work-card-tags" role="group" aria-label="Areas of work">
+              <span>Short-form video</span>
+              <span>Social media</span>
+              <span>SEO</span>
+              <span>Analytics</span>
+            </div>
+            <div class="work-stats">
+              <div class="work-stat">
+                <strong>2M+</strong>
+                <span>Views</span>
+              </div>
+              <div class="work-stat">
+                <strong>7K+</strong>
+                <span>Likes</span>
+              </div>
+              <div class="work-stat">
+                <strong>500+</strong>
+                <span>Saves</span>
+              </div>
+            </div>
+            <div class="work-card-foot">
+              <span>Reels · Results</span>
+              </span>
+            </div>
+          </div>
+          <span class="spotlight-badge" aria-hidden="true">N.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="Navneet Raj's Journal — back to top">
+          <span class="brand-mark" aria-hidden="true">N<span>.</span></span>
+          <span class="brand-copy">
+            <span class="brand-name">Navneet Raj</span>
+            <span class="brand-sub">Journal</span>
+          </span>
+        </a>
+        <p class="footer-tagline">A quiet corner of the internet for thoughts that need a little room.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Footer navigation">
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#thoughts">Thoughts</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio spotlight</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Elsewhere</h3>
+        <!-- Social links are rendered here from SOCIAL_LINKS in posts.js -->
+        <ul class="footer-socials" id="footerSocials"></ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span>Copyright 2026. All Rights are Reserved</p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       DISTRACTION-FREE READER OVERLAY
+       ====================================================================== -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" tabindex="-1" hidden>
+    <div class="reader-progress" id="readerProgress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="reader-progress-bar" id="readerProgressBar"></span>
+    </div>
+
+    <div class="reader-bar">
+      <div class="container reader-bar-inner">
+        <button class="reader-back" id="readerBackTop" type="button">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+          <span>Back to all thoughts</span>
+        </button>
+        <span class="reader-brand">
+          <span class="brand-mark brand-mark--small" aria-hidden="true">N<span>.</span></span>
+          <span>Navneet's Journal</span>
+        </span>
+        <span class="reader-bar-meta" id="readerBarMeta"></span>
+      </div>
+    </div>
+
+    <article class="reader-article" id="readerArticle">
+      <header class="reader-header">
+        <div class="reader-kicker" id="readerKicker"></div>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <p class="reader-excerpt" id="readerExcerpt"></p>
+        <div class="reader-byline">
+          <span class="reader-avatar" aria-hidden="true">N</span>
+          <div class="reader-byline-text">
+            <span class="reader-author">Navneet Raj</span>
+            <span class="reader-author-sub" id="readerBylineMeta"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="reader-body" id="readerBody"></div>
+
+      <footer class="reader-footer">
+        <div class="reader-end">
+          <span class="reader-end-line" aria-hidden="true"></span>
+          <p>Thanks for reading. This note lives in <em>Navneet's Journal</em> — a thinking space for ideas that need room.</p>
+        </div>
+
+        <div class="reader-actions">
+          <button class="btn btn--primary" id="readerBackBottom" type="button">
+            Back to all thoughts
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+            </span>
+          </button>
+          <button class="btn btn--outline" id="readerCopyLink" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg>
+            <span id="readerCopyLabel">Copy link</span>
+          </button>
+        </div>
+
+        <div class="reader-next-wrap">
+          <span class="mono-label">Next note</span>
+          <button class="reader-next" id="readerNext" type="button">
+            <span class="reader-next-copy">
+              <span class="reader-next-cat" id="readerNextCat"></span>
+              <span class="reader-next-title" id="readerNextTitle"></span>
+            </span>
+            <span class="reader-next-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Small confirmation toast (e.g. "Link copied") -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Content config first, then the site logic -->
+  <script src="posts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
